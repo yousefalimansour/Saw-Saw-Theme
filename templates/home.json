@@ -1,0 +1,51 @@
+{
+  "name": "home",
+  "sections": {
+    "hero_1": {
+      "id": "hero_1",
+      "type": "hero",
+      "settings": {
+        "headline": "الإمبراطورية الجديدة",
+        "subtitle": "بلوفر كلاسيك جديد",
+        "cta_text": "اكتشف الكوليكشن",
+        "cta_link": "/products"
+      }
+    },
+    "story_1": {
+      "id": "story_1",
+      "type": "image-with-text",
+      "settings": {
+        "headline": "بلوفر كلاسيك جديد",
+        "text": "مصنوع من أجود أنواع الكشمير المُعاد تدويره، قطعة فنية بتعبر عن التطور والأصالة. لمسة دهبي بتختم توقيع الخياط.",
+        "cta_text": "التفاصيل",
+        "cta_link": "/products",
+        "layout": "image_left"
+      }
+    },
+    "categories_1": {
+      "id": "categories_1",
+      "type": "categories",
+      "settings": {
+        "title": "تشكيلة حصرية",
+        "columns_desktop": 4,
+        "columns_mobile": 2
+      }
+    },
+    "featured_1": {
+      "id": "featured_1",
+      "type": "featured-collection",
+      "settings": {
+        "title": "أحدث القطع",
+        "subtitle": "قطع مختارة بعناية لكل مناسبة",
+        "collection_tag": "new",
+        "view_all_link": "/products"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "story_1",
+    "categories_1",
+    "featured_1"
+  ]
+}

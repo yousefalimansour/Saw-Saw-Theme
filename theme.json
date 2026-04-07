@@ -1,0 +1,14 @@
+{
+  "id": "saw-saw",
+  "name": "Saw Saw — The Gilded Curator",
+  "nameAr": "سو سو — القيّم المُذهّب",
+  "layout": "default",
+  "version": "1.0.0",
+  "description": "High-end editorial luxury theme with intentional asymmetry, generous breathing room, and gold accents.",
+  "author": "NUMU Themes",
+  "tags": ["luxury", "editorial", "minimal", "fashion"],
+  "supports": {
+    "darkMode": false,
+    "rtl": true
+  }
+}

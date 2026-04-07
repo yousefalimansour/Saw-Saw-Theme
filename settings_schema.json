@@ -1,0 +1,69 @@
+{
+  "settings": [
+    {
+      "key": "primary",
+      "type": "color",
+      "label": "Primary (Dark Gold)",
+      "default": "#675f30",
+      "group": "Colors"
+    },
+    {
+      "key": "secondary",
+      "type": "color",
+      "label": "Secondary (Olive)",
+      "default": "#5b623f",
+      "group": "Colors"
+    },
+    {
+      "key": "accent",
+      "type": "color",
+      "label": "Gold Accent",
+      "default": "#B1A670",
+      "group": "Colors"
+    },
+    {
+      "key": "background",
+      "type": "color",
+      "label": "Background (Parchment)",
+      "default": "#fdf9f2",
+      "group": "Colors"
+    },
+    {
+      "key": "foreground",
+      "type": "color",
+      "label": "Text Color",
+      "default": "#1c1c18",
+      "group": "Colors"
+    },
+    {
+      "key": "radius",
+      "type": "range",
+      "label": "Border Radius",
+      "default": 0,
+      "min": 0,
+      "max": 12,
+      "step": 2,
+      "unit": "px",
+      "group": "Layout"
+    },
+    {
+      "key": "headingFont",
+      "type": "select",
+      "label": "Heading Font",
+      "default": "Noto Serif",
+      "options": [
+        { "label": "Noto Serif", "value": "Noto Serif" },
+        { "label": "Playfair Display", "value": "Playfair Display" },
+        { "label": "Amiri", "value": "Amiri" }
+      ],
+      "group": "Typography"
+    },
+    {
+      "key": "enableAnimations",
+      "type": "checkbox",
+      "label": "Enable Animations",
+      "default": true,
+      "group": "Effects"
+    }
+  ]
+}
