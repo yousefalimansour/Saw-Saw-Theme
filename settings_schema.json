@@ -59,6 +59,13 @@
       "group": "Typography"
     },
     {
+      "key": "brandText",
+      "type": "text",
+      "label": "Brand Text",
+      "default": "Saw Saw",
+      "group": "Identity"
+    },
+    {
       "key": "enableAnimations",
       "type": "checkbox",
       "label": "Enable Animations",

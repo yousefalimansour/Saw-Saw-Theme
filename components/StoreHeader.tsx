@@ -2,9 +2,42 @@
  * Saw Saw Header — The Gilded Curator (English / LTR)
  *
  * Fixed glassmorphism nav with logo, nav links, search, cart, and account.
+ *
+ * The storefront wires merchant-edited settings (defined in
+ * `settings_schema.json` and stored on the active store row) into this
+ * component as a single `settings` prop. The shape mirrors the schema's
+ * `key` fields. Components inside the bundle can also fall back to
+ * `window.__NUMU_THEME_SETTINGS` for nested children that don't have
+ * direct prop access.
  */
 
-const StoreHeader = () => {
+type SawSawSettings = {
+  primary?: string;
+  secondary?: string;
+  accent?: string;
+  background?: string;
+  foreground?: string;
+  radius?: number;
+  headingFont?: string;
+  brandText?: string;
+  enableAnimations?: boolean;
+};
+
+interface StoreHeaderProps {
+  settings?: SawSawSettings;
+}
+
+const StoreHeader = ({ settings }: StoreHeaderProps = {}) => {
+  // Per-bundle defaults that mirror settings_schema.json. Lets the component
+  // render correctly during dev (e.g. building in isolation) when no
+  // storefront is providing settings.
+  const brandText = settings?.brandText ?? 'Saw Saw';
+  // The accent (gold) drives the brand mark stroke + decorative elements.
+  // The storefront also exposes hex values as HSL channels under
+  // `--ext-<key>`, so themes that prefer Tailwind-style alpha modifiers can
+  // use `hsl(var(--ext-accent) / 0.5)` instead of inline styles.
+  const accentColor = settings?.accent ?? '#b1a670';
+
   const navLinks = [
     { name: 'Home', path: '/', active: true },
     { name: 'Shop', path: '/products', active: false },
@@ -35,7 +68,7 @@ const StoreHeader = () => {
             }}
             aria-hidden="true"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b1a670" strokeWidth="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={accentColor} strokeWidth="1.8">
               <path d="M3 12h18M3 7h18M3 17h18" />
             </svg>
           </span>
@@ -46,7 +79,7 @@ const StoreHeader = () => {
               color: 'hsl(var(--foreground))',
             }}
           >
-            Saw Saw
+            {brandText}
           </span>
         </a>
       </div>

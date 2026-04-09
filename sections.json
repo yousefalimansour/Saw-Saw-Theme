@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "type": "saw-saw-divider",
+      "name": "Gilded Divider",
+      "nameAr": "فاصل ذهبي",
+      "limit": 4,
+      "settings": [
+        {
+          "key": "phrase",
+          "type": "text",
+          "label": "Italic phrase",
+          "labelAr": "العبارة المائلة",
+          "default": "Carefully Curated",
+          "group": "Content",
+          "groupAr": "المحتوى"
+        },
+        {
+          "key": "accent_color",
+          "type": "color",
+          "label": "Accent color",
+          "labelAr": "لون التمييز",
+          "default": "#b1a670",
+          "group": "Style",
+          "groupAr": "الأسلوب"
+        }
+      ],
+      "presets": [
+        {
+          "name": "Gilded Divider",
+          "nameAr": "فاصل ذهبي",
+          "category": "Decorative",
+          "categoryAr": "زخرفي",
+          "settings": {
+            "phrase": "Carefully Curated"
+          }
+        }
+      ]
+    },
+    {
+      "type": "order-confirmation",
+      "override": true,
+      "name": "Order Confirmation (Saw Saw)",
+      "nameAr": "تأكيد الطلب (Saw Saw)"
+    }
+  ]
+}

@@ -1,25 +1,27 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
-import { numuThemePlugin } from '@numu/theme-sdk/vite-plugin';
+import { resolve } from 'node:path';
 
 /**
- * The @numu/theme-sdk plugin externalizes React and rewrites
- * `react/jsx-runtime` imports to a tiny shim that pulls React off
- * `window.__NUMU_REACT`. The shim that ships with the SDK aliases
- * `jsx`/`jsxs` straight to `React.createElement`, but those two have
- * TWO incompatible differences:
+ * Saw Saw — external theme bundle config
+ *
+ * Builds a single ESM bundle (theme.js) + a single stylesheet (theme.css)
+ * that the storefront loads at runtime. React/ReactDOM are externalized:
+ * the bundle imports them from `data:` URLs that resolve to globals
+ * (`window.__NUMU_REACT`, `window.__NUMU_REACT_DOM`) which the storefront
+ * sets *before* loading the bundle.
+ *
+ * Two pitfalls the inline JSX shim solves (don't simplify these without
+ * verifying — both have bitten us before):
  *
  *   1. jsx(type, props, key)                  // key is the 3rd positional arg
  *      createElement(type, props, ...children) // 3rd arg is children (variadic)
- *      → We must hoist `key` into props.
+ *      → We must hoist `key` into props before calling createElement.
  *
  *   2. With jsxs, `props.children` is an ARRAY of static siblings.
- *      createElement takes children as VARIADIC args, so passing an array
- *      directly as the 3rd arg causes React to treat it as a single child
- *      that happens to be an array — and then it demands keys on every
- *      static sibling. We must spread the array.
- *
- * The corrected shim below handles both cases.
+ *      createElement takes children as VARIADIC args, so passing the array
+ *      directly causes React to treat it as a single child and demand keys
+ *      on every static sibling. We must spread the array.
  */
 const REACT_SHIM =
   'data:text/javascript,export default window.__NUMU_REACT;' +
@@ -51,12 +53,29 @@ const JSX_DEV_RUNTIME_SHIM =
 const REACT_DOM_SHIM = 'data:text/javascript,export default window.__NUMU_REACT_DOM;';
 
 export default defineConfig({
-  // numuThemePlugin is cast to any because the SDK ships its own copy of Vite,
-  // so its Plugin<any> type isn't structurally identical to ours. Runtime is fine.
-  plugins: [react(), numuThemePlugin() as any],
+  plugins: [react()],
   build: {
+    lib: {
+      entry: resolve(__dirname, 'index.ts'),
+      formats: ['es'],
+      fileName: () => 'theme.js',
+    },
+    cssCodeSplit: false,
     rollupOptions: {
+      external: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+      ],
       output: {
+        // Use stable chunk names so the storefront can pre-warm them and
+        // so re-deploys don't break previously cached pages.
+        chunkFileNames: 'chunks/[name].js',
+        assetFileNames: (asset) => {
+          if (asset.name && asset.name.endsWith('.css')) return 'theme.css';
+          return 'assets/[name][extname]';
+        },
         paths: {
           react: REACT_SHIM,
           'react/jsx-runtime': JSX_RUNTIME_SHIM,
