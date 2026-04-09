@@ -29,14 +29,14 @@ const SOCIAL_IMGS = [
 ];
 
 const CATEGORIES = [
-  { img: CAT_ATELIER, label: 'Atelier', labelAr: 'الأتيليه', number: '01' },
-  { img: CAT_EMPIRE, label: 'Empire', labelAr: 'الإمبراطورية', number: '02' },
-  { img: CAT_GILDED, label: 'Gilded', labelAr: 'المُذهّب', number: '03' },
+  { img: CAT_ATELIER, label: 'Atelier', number: '01' },
+  { img: CAT_EMPIRE, label: 'Empire', number: '02' },
+  { img: CAT_GILDED, label: 'Gilded', number: '03' },
 ];
 
 const HomePage = () => {
   return (
-    <div className="w-full" dir="rtl">
+    <div className="w-full" dir="ltr">
       {/* ══ Section 1 — Full-screen Parallax Hero ════════════════════ */}
       <section
         className="relative flex items-center justify-center overflow-hidden"
@@ -59,7 +59,7 @@ const HomePage = () => {
           <span
             className="block mb-8"
             style={{
-              fontFamily: '"Montserrat", "Cairo", sans-serif',
+              fontFamily: '"Montserrat", sans-serif',
               fontSize: '11px',
               fontWeight: 700,
               textTransform: 'uppercase',
@@ -73,7 +73,7 @@ const HomePage = () => {
           <h1
             className="font-extrabold text-7xl md:text-9xl uppercase mb-8"
             style={{
-              fontFamily: '"Montserrat", "Cairo", sans-serif',
+              fontFamily: '"Montserrat", sans-serif',
               color: '#b1a670',
               letterSpacing: '-0.02em',
               textShadow: '0 8px 30px rgba(0,0,0,0.4)',
@@ -88,7 +88,7 @@ const HomePage = () => {
             style={{
               color: 'hsl(var(--background))',
               letterSpacing: '0.5em',
-              fontFamily: '"Manrope", "Cairo", sans-serif',
+              fontFamily: '"Manrope", sans-serif',
             }}
           >
             Curated Excellence &amp; Timeless Precision
@@ -102,7 +102,7 @@ const HomePage = () => {
                 backgroundColor: 'hsl(var(--primary))',
                 color: '#ffffff',
                 letterSpacing: '0.25em',
-                fontFamily: '"Montserrat", "Cairo", sans-serif',
+                fontFamily: '"Montserrat", sans-serif',
               }}
             >
               Discover Collection
@@ -113,45 +113,52 @@ const HomePage = () => {
 
       {/* ══ Section 2 — New Classic Pullover (12-col 5/7 split) ═════ */}
       <section
-        className="py-32 overflow-hidden"
+        className="py-24 md:py-32 overflow-hidden"
         style={{ backgroundColor: 'hsl(40 20% 95%)' }}
       >
         <div className="max-w-7xl mx-auto px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            {/* Left column — 5/12 image */}
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden" style={{ aspectRatio: '4/5' }}>
-                <img
-                  src={PULLOVER_IMG}
-                  alt="New Classic Pullover"
-                  className="w-full h-full object-cover transition-transform duration-1000 ease-out hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 items-center">
+            {/* Left — square pullover image */}
+            <div className="overflow-hidden" style={{ aspectRatio: '1/1' }}>
+              <img
+                src={PULLOVER_IMG}
+                alt="New Classic Pullover"
+                className="w-full h-full object-cover transition-transform duration-1000 ease-out hover:scale-105"
+                loading="lazy"
+              />
             </div>
 
-            {/* Right column — 7/12 editorial copy */}
-            <div className="lg:col-span-7 lg:pr-12 flex flex-col gap-8">
-              <span className="saw-label-number">01 / 04 — Limited Edition</span>
+            {/* Right — editorial copy block */}
+            <div className="flex flex-col gap-8">
+              <span
+                className="text-[11px]"
+                style={{
+                  fontFamily: '"Montserrat", sans-serif',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.3em',
+                  color: 'hsl(var(--primary))',
+                }}
+              >
+                Limited Edition
+              </span>
 
               <h2
-                className="saw-text-fill-reveal text-5xl md:text-7xl leading-[1.05] cursor-default"
+                className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight"
                 style={{
-                  fontFamily: '"Noto Serif", "Cairo", serif',
-                  fontStyle: 'italic',
-                  fontWeight: 400,
+                  fontFamily: '"Manrope", sans-serif',
+                  fontWeight: 800,
+                  color: 'hsl(var(--foreground))',
                 }}
               >
                 New Classic Pullover
               </h2>
 
-              <span className="saw-rule" />
-
               <p
-                className="text-lg leading-relaxed max-w-xl"
+                className="text-base md:text-lg leading-relaxed max-w-md"
                 style={{
                   color: 'hsl(var(--muted-foreground))',
-                  fontFamily: '"Manrope", "Cairo", sans-serif',
+                  fontFamily: '"Manrope", sans-serif',
                   fontWeight: 300,
                 }}
               >
@@ -162,14 +169,15 @@ const HomePage = () => {
 
               <a
                 href="/products"
-                className="inline-block font-bold uppercase text-xs no-underline transition-all"
+                className="inline-block uppercase text-xs no-underline transition-all"
                 style={{
                   color: 'hsl(var(--primary))',
                   borderBottom: '1px solid hsl(var(--primary))',
-                  paddingBottom: '8px',
+                  paddingBottom: '6px',
                   letterSpacing: '0.25em',
                   width: 'fit-content',
-                  fontFamily: '"Montserrat", "Cairo", sans-serif',
+                  fontFamily: '"Montserrat", sans-serif',
+                  fontWeight: 600,
                 }}
               >
                 View Details
@@ -180,49 +188,33 @@ const HomePage = () => {
       </section>
 
       {/* ══ Section 3 — Curated Verticals (3 framed cards) ══════════ */}
-      <section className="py-32" style={{ backgroundColor: 'hsl(var(--background))' }}>
+      <section className="py-24 md:py-32" style={{ backgroundColor: 'hsl(var(--background))' }}>
         <div className="max-w-7xl mx-auto px-8">
-          {/* Section header — 12-col asymmetric */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-20 items-end">
-            <div className="lg:col-span-5">
-              <span className="saw-label-number">02 / 04 — Categories</span>
-              <h3
-                className="text-5xl md:text-6xl mt-4"
-                style={{
-                  fontFamily: '"Noto Serif", "Cairo", serif',
-                  fontStyle: 'italic',
-                  color: 'hsl(var(--foreground))',
-                  lineHeight: 1.1,
-                }}
-              >
-                Curated Verticals
-              </h3>
-              <span className="saw-rule" style={{ marginTop: '24px' }} />
-            </div>
-            <div className="lg:col-span-7 lg:pr-12">
-              <p
-                className="text-base leading-relaxed max-w-md"
-                style={{
-                  color: 'hsl(var(--muted-foreground))',
-                  fontFamily: '"Manrope", "Cairo", sans-serif',
-                  fontWeight: 300,
-                }}
-              >
-                Three vertical languages, one unified philosophy. Each capsule is composed by hand
-                and produced in counted runs.
-              </p>
-            </div>
+          {/* Simple section header — italic serif title + thin gold rule */}
+          <div className="mb-16">
+            <h3
+              className="text-4xl md:text-5xl"
+              style={{
+                fontFamily: '"Noto Serif", serif',
+                fontStyle: 'italic',
+                color: 'hsl(var(--foreground))',
+                lineHeight: 1.1,
+              }}
+            >
+              Curated Verticals
+            </h3>
+            <span className="saw-rule" style={{ marginTop: '20px' }} />
           </div>
 
-          {/* Three framed category cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Three gold-framed category cards (1:1, hover reveals label) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             {CATEGORIES.map((cat) => (
               <a
                 key={cat.label}
                 href="/products"
                 className="group relative block overflow-hidden cursor-pointer no-underline"
                 style={{
-                  aspectRatio: '4/5',
+                  aspectRatio: '1/1',
                   border: '1px solid hsl(var(--accent))',
                   padding: '8px',
                 }}
@@ -235,55 +227,24 @@ const HomePage = () => {
                     loading="lazy"
                   />
 
-                  {/* Ghost gold overlay */}
+                  {/* Ghost gold overlay (hover) */}
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{ backgroundColor: 'hsl(var(--primary) / 0.25)' }}
+                    style={{ backgroundColor: 'hsl(var(--primary) / 0.3)' }}
                   />
 
-                  {/* Static label number — top */}
-                  <div className="absolute top-6 right-6">
+                  {/* Slide-up category label (hover) */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out">
                     <span
                       style={{
-                        fontFamily: '"Montserrat", "Cairo", sans-serif',
-                        fontSize: '10px',
-                        fontWeight: 700,
-                        letterSpacing: '0.2em',
-                        color: '#b1a670',
-                      }}
-                    >
-                      {cat.number}
-                    </span>
-                  </div>
-
-                  {/* Slide-up label + CTA */}
-                  <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col items-center gap-4">
-                    <span
-                      className="block transition-all duration-500"
-                      style={{
-                        fontFamily: '"Noto Serif", "Cairo", serif',
+                        fontFamily: '"Noto Serif", serif',
                         fontStyle: 'italic',
-                        fontSize: '32px',
+                        fontSize: '36px',
                         color: '#ffffff',
                         textShadow: '0 2px 12px rgba(0,0,0,0.4)',
                       }}
                     >
-                      {cat.labelAr}
-                    </span>
-                    <span
-                      className="inline-block opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out"
-                      style={{
-                        backgroundColor: '#b1a670',
-                        color: '#1c1c18',
-                        padding: '12px 28px',
-                        fontFamily: '"Montserrat", "Cairo", sans-serif',
-                        fontSize: '10px',
-                        fontWeight: 700,
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.25em',
-                      }}
-                    >
-                      Explore
+                      {cat.label}
                     </span>
                   </div>
                 </div>
@@ -294,21 +255,32 @@ const HomePage = () => {
       </section>
 
       {/* ══ Section 4 — Social Echoes ═══════════════════════════════ */}
-      <section className="py-32" style={{ backgroundColor: 'hsl(var(--muted))' }}>
+      <section className="py-24 md:py-32" style={{ backgroundColor: 'hsl(var(--muted))' }}>
         <div className="max-w-7xl mx-auto px-8">
-          <div className="text-center mb-16">
-            <span className="saw-label-number">04 / 04 — Social Echoes</span>
-            <p
-              className="text-4xl md:text-5xl mt-4"
+          <div className="text-center mb-12">
+            <span
+              className="block mb-3"
               style={{
-                fontFamily: '"Noto Serif", "Cairo", serif',
+                fontFamily: '"Montserrat", sans-serif',
+                fontSize: '11px',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.4em',
+                color: 'hsl(var(--primary))',
+              }}
+            >
+              Social Echoes
+            </span>
+            <p
+              className="text-3xl md:text-4xl"
+              style={{
+                fontFamily: '"Noto Serif", serif',
                 fontStyle: 'italic',
                 color: 'hsl(var(--foreground))',
               }}
             >
               @SawSaw_Atelier
             </p>
-            <span className="saw-rule mx-auto" style={{ marginTop: '24px' }} />
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">

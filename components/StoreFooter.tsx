@@ -1,5 +1,5 @@
 /**
- * Saw Saw Footer — Ported from screen-prototype-app Layout.tsx
+ * Saw Saw Footer — The Gilded Curator (English / LTR)
  *
  * 4-column layout:
  *  - Brand + tagline
@@ -17,18 +17,18 @@ const StoreFooter = () => {
     <footer
       className="w-full mt-auto py-20"
       style={{ backgroundColor: 'hsl(40 20% 95%)' /* surface-container-low */ }}
-      dir="rtl"
+      dir="ltr"
     >
       <div
         className="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 w-full max-w-7xl mx-auto text-sm"
-        style={{ fontFamily: '"Manrope", "Cairo", sans-serif' }}
+        style={{ fontFamily: '"Manrope", sans-serif' }}
       >
         {/* Brand */}
         <div className="flex flex-col gap-4">
           <span
             className="text-xl font-bold uppercase tracking-tighter"
             style={{
-              fontFamily: '"Noto Serif", "Cairo", serif',
+              fontFamily: '"Noto Serif", serif',
               color: 'hsl(var(--primary))',
             }}
           >
@@ -41,7 +41,7 @@ const StoreFooter = () => {
               opacity: 0.7,
             }}
           >
-            نرفع فن الخزانة من خلال الدقة المعمارية واختيار المواد الخالدة.
+            The destination for curated luxury. We define the modern empire through precision tailoring and ethereal materials.
           </p>
         </div>
 
@@ -50,17 +50,17 @@ const StoreFooter = () => {
           <span
             className="text-[10px] uppercase font-bold mb-2"
             style={{
-              fontFamily: '"Montserrat", "Cairo", sans-serif',
+              fontFamily: '"Montserrat", sans-serif',
               letterSpacing: '0.2em',
               color: 'hsl(var(--primary))',
             }}
           >
-            خدمة العملاء
+            Navigation
           </span>
           {[
-            { label: 'الشحن', href: '/shipping' },
-            { label: 'الاسترجاع', href: '/returns' },
-            { label: 'الأسئلة الشائعة', href: '/contact' },
+            { label: 'Shipping', href: '/shipping' },
+            { label: 'Returns', href: '/returns' },
+            { label: 'FAQ', href: '/contact' },
           ].map((link) => (
             <a
               key={link.label}
@@ -78,14 +78,14 @@ const StoreFooter = () => {
           <span
             className="text-[10px] uppercase font-bold mb-2"
             style={{
-              fontFamily: '"Montserrat", "Cairo", sans-serif',
+              fontFamily: '"Montserrat", sans-serif',
               letterSpacing: '0.2em',
               color: 'hsl(var(--primary))',
             }}
           >
-            تابعنا
+            Connect
           </span>
-          {['انستجرام', 'تيك توك', 'بنترست'].map((name) => (
+          {['Instagram', 'TikTok', 'Pinterest'].map((name) => (
             <a
               key={name}
               href="#"
@@ -102,29 +102,29 @@ const StoreFooter = () => {
           <span
             className="text-[10px] uppercase font-bold mb-2"
             style={{
-              fontFamily: '"Montserrat", "Cairo", sans-serif',
+              fontFamily: '"Montserrat", sans-serif',
               letterSpacing: '0.2em',
               color: 'hsl(var(--primary))',
             }}
           >
-            النشرة البريدية
+            Journal
           </span>
           <p
             className="text-[12px] mb-2"
             style={{ color: 'hsl(var(--muted-foreground))' }}
           >
-            اشترك لمعاينة الكوليكشن الحصرية.
+            Subscribe for exclusive collection previews.
           </p>
           <div className="relative flex items-center group">
             <input
               type="email"
-              placeholder="الإيميل"
+              placeholder="Email address"
               className="saw-input-line text-[12px]"
               style={{ paddingTop: '8px', paddingBottom: '8px' }}
             />
             <button
               type="button"
-              aria-label="اشترك"
+              aria-label="Subscribe"
               className="text-sm transition-opacity hover:opacity-70"
               style={{ color: 'hsl(var(--primary))' }}
             >
@@ -136,51 +136,23 @@ const StoreFooter = () => {
         </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom bar — centered copyright */}
       <div
-        className="max-w-7xl mx-auto px-12 mt-20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+        className="max-w-7xl mx-auto px-12 mt-20 pt-8 flex justify-center items-center"
         style={{
           borderTop: '1px solid hsl(var(--border) / 0.1)',
         }}
       >
         <p
-          className="text-[10px] uppercase"
+          className="text-[11px]"
           style={{
-            fontFamily: '"Montserrat", "Cairo", sans-serif',
-            letterSpacing: '0.15em',
+            fontFamily: '"Manrope", sans-serif',
             color: 'hsl(var(--muted-foreground))',
-            opacity: 0.5,
+            opacity: 0.6,
           }}
         >
-          © {currentYear} Saw Saw. جميع الحقوق محفوظة.
+          © {currentYear} Saw Saw. All rights reserved.
         </p>
-        <div className="flex gap-6">
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            style={{ color: 'hsl(var(--primary))' }}
-            aria-label="الدفع"
-          >
-            <rect x="2" y="5" width="20" height="14" rx="2" />
-            <line x1="2" y1="10" x2="22" y2="10" />
-          </svg>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            style={{ color: 'hsl(var(--primary))' }}
-            aria-label="تأمين"
-          >
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-        </div>
       </div>
     </footer>
   );

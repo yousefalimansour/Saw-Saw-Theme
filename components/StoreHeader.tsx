@@ -1,105 +1,113 @@
 /**
- * Saw Saw Header — Ported from screen-prototype-app Layout.tsx
+ * Saw Saw Header — The Gilded Curator (English / LTR)
  *
- * Fixed glassmorphism nav with logo, nav links, search, cart, and language.
- * Uses Tailwind utilities with the exact classes from the prototype,
- * but since we can't rely on Tailwind config, we use inline styles for colors.
+ * Fixed glassmorphism nav with logo, nav links, search, cart, and account.
  */
 
 const StoreHeader = () => {
   const navLinks = [
-    { name: 'Home', nameAr: 'الرئيسية', path: '/', active: true },
-    { name: 'Shop', nameAr: 'المتجر', path: '/products', active: false },
-    { name: 'About', nameAr: 'عن البراند', path: '/about', active: false },
-    { name: 'Contact', nameAr: 'تواصل', path: '/contact', active: false },
+    { name: 'Home', path: '/', active: true },
+    { name: 'Shop', path: '/products', active: false },
+    { name: 'About', path: '/about', active: false },
+    { name: 'Contact', path: '/contact', active: false },
   ];
 
   return (
     <header
-      className="fixed top-0 w-full flex justify-between items-center px-8 py-6 max-w-full z-50 transition-all duration-300"
+      className="fixed top-0 w-full grid grid-cols-3 items-center px-8 py-6 max-w-full z-50 transition-all duration-300"
       style={{
         backgroundColor: 'hsl(var(--background) / 0.8)',
         backdropFilter: 'blur(24px)',
         WebkitBackdropFilter: 'blur(24px)',
       }}
-      dir="rtl"
+      dir="ltr"
     >
-      {/* Right: Logo + Nav */}
-      <div className="flex items-center gap-8">
-        <a href="/" className="flex items-center gap-2 no-underline">
+      {/* Left: Logo */}
+      <div className="flex items-center justify-self-start">
+        <a href="/" className="flex items-center gap-3 no-underline">
+          {/* Small dark logo mark */}
           <span
-            className="text-2xl font-bold tracking-tighter"
+            className="inline-flex items-center justify-center"
             style={{
-              fontFamily: '"Noto Serif", "Cairo", serif',
+              width: '40px',
+              height: '40px',
+              backgroundColor: 'hsl(var(--foreground))',
+            }}
+            aria-hidden="true"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b1a670" strokeWidth="1.8">
+              <path d="M3 12h18M3 7h18M3 17h18" />
+            </svg>
+          </span>
+          <span
+            className="text-2xl font-bold tracking-tight"
+            style={{
+              fontFamily: '"Noto Serif", serif',
               color: 'hsl(var(--foreground))',
             }}
           >
             Saw Saw
           </span>
         </a>
-        <nav className="hidden md:flex gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.path}
-              className="text-lg uppercase no-underline transition-colors"
-              style={{
-                fontFamily: '"Noto Serif", "Cairo", serif',
-                letterSpacing: '0.1em',
-                color: link.active ? 'hsl(var(--primary))' : 'hsl(var(--muted-foreground))',
-                fontWeight: link.active ? 700 : 400,
-                borderBottom: link.active ? '2px solid hsl(var(--primary))' : 'none',
-                paddingBottom: link.active ? '4px' : '0',
-              }}
-            >
-              {link.nameAr}
-            </a>
-          ))}
-        </nav>
       </div>
 
-      {/* Left: Search, Cart, Language */}
-      <div className="flex items-center gap-6">
-        {/* Search (desktop only) */}
-        <div
-          className="hidden lg:flex items-center pb-1"
-          style={{ borderBottom: '1px solid hsl(var(--border))' }}
+      {/* Center: Nav */}
+      <nav className="hidden md:flex gap-10 justify-self-center">
+        {navLinks.map((link) => (
+          <a
+            key={link.name}
+            href={link.path}
+            className="text-sm uppercase no-underline transition-colors"
+            style={{
+              fontFamily: '"Montserrat", sans-serif',
+              letterSpacing: '0.2em',
+              color: link.active ? 'hsl(var(--primary))' : 'hsl(var(--muted-foreground))',
+              fontWeight: link.active ? 700 : 500,
+              borderBottom: link.active ? '1px solid hsl(var(--primary))' : 'none',
+              paddingBottom: link.active ? '6px' : '0',
+            }}
+          >
+            {link.name}
+          </a>
+        ))}
+      </nav>
+
+      {/* Right: Icons */}
+      <div className="flex items-center gap-6 justify-self-end">
+        {/* Search icon */}
+        <button
+          type="button"
+          aria-label="Search"
+          className="flex items-center transition-opacity hover:opacity-80"
+          style={{ color: 'hsl(var(--primary))' }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: 'hsl(var(--border))' }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
           </svg>
-          <input
-            type="text"
-            placeholder="ابحث في المنتجات..."
-            className="bg-transparent border-none focus:outline-none text-sm font-light w-48 mr-2"
-            style={{
-              fontStyle: 'italic',
-              color: 'hsl(var(--foreground))',
-            }}
-          />
-        </div>
+        </button>
 
         {/* Cart */}
         <a
           href="/cart"
-          aria-label="عربة التسوق"
+          aria-label="Shopping cart"
           className="flex items-center transition-opacity hover:opacity-80 no-underline"
           style={{ color: 'hsl(var(--primary))' }}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
             <path d="M3 6h18" />
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
         </a>
 
-        {/* Language */}
+        {/* Region / globe */}
         <button
-          aria-label="اللغة"
+          type="button"
+          aria-label="Region"
           className="flex items-center transition-opacity hover:opacity-80"
           style={{ color: 'hsl(var(--primary))' }}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <circle cx="12" cy="12" r="10" />
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
             <path d="M2 12h20" />

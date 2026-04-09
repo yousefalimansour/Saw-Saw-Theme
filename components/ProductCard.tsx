@@ -14,10 +14,13 @@ const ProductCard = (props: any) => {
   const { product } = props;
   if (!product) return null;
 
-  const price = product.price ? (product.price / 100).toLocaleString('ar-EG') : '0';
-  const comparePrice = product.compare_at_price
-    ? (product.compare_at_price / 100).toLocaleString('ar-EG')
-    : null;
+  const fmt = (cents: number) =>
+    (cents / 100).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  const price = product.price ? fmt(product.price) : '0.00';
+  const comparePrice = product.compare_at_price ? fmt(product.compare_at_price) : null;
   const imageUrl =
     product.images?.[0]?.url ||
     product.images?.[0] ||
@@ -26,7 +29,7 @@ const ProductCard = (props: any) => {
   const href = `/product/${product.slug || product.id}`;
 
   return (
-    <div className="group flex flex-col" dir="rtl">
+    <div className="group flex flex-col" dir="ltr">
       {/* ── Image frame: aspect-[4/5], overflow-hidden so the zoom is clipped ── */}
       <a
         href={href}
@@ -67,51 +70,49 @@ const ProductCard = (props: any) => {
               color: '#ffffff',
               padding: '14px 32px',
               letterSpacing: '0.2em',
-              fontFamily: '"Montserrat", "Cairo", sans-serif',
+              fontFamily: '"Montserrat", sans-serif',
             }}
           >
-            أضف للسلة
+            Add to Cart
           </span>
         </div>
       </a>
 
       {/* ── Product info ── */}
-      <div className="mt-5 flex flex-col gap-2">
-        <a
-          href={href}
-          className="no-underline"
-          style={{ color: 'hsl(var(--foreground))' }}
-        >
+      <div className="mt-5 flex flex-col gap-1.5">
+        {/* Name — italic gold serif */}
+        <a href={href} className="no-underline">
           <h3
-            className="text-lg leading-snug"
+            className="text-xl leading-snug"
             style={{
-              fontFamily: '"Noto Serif", "Cairo", serif',
-              fontWeight: 400,
+              fontFamily: '"Noto Serif", serif',
               fontStyle: 'italic',
+              fontWeight: 400,
+              color: 'hsl(var(--primary))',
             }}
           >
             {product.name}
           </h3>
         </a>
 
+        {/* Price — plain dark Manrope below */}
         <div
           className="text-sm"
           style={{
-            fontFamily: '"Montserrat", "Cairo", sans-serif',
-            letterSpacing: '0.15em',
-            color: 'hsl(var(--primary))',
-            fontWeight: 700,
+            fontFamily: '"Manrope", sans-serif',
+            color: 'hsl(var(--foreground))',
+            fontWeight: 500,
           }}
         >
+          <span>${price}</span>
           {comparePrice && (
             <span
-              className="line-through mr-2"
+              className="line-through ml-2"
               style={{ color: 'hsl(var(--muted-foreground))', opacity: 0.5 }}
             >
-              {comparePrice} ج.م
+              ${comparePrice}
             </span>
           )}
-          <span>{price} ج.م</span>
         </div>
       </div>
     </div>

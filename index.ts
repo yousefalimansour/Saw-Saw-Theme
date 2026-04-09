@@ -11,6 +11,10 @@ const theme: ThemeModule = {
     StoreHeader: () => import('./components/StoreHeader').then(m => ({ default: m.default })),
     StoreFooter: () => import('./components/StoreFooter').then(m => ({ default: m.default })),
     ProductCard: () => import('./components/ProductCard').then(m => ({ default: m.default })),
+    ProductsPage: () => import('./components/ProductsPage').then(m => ({ default: m.default })),
+    ProductDetailPage: () => import('./components/ProductDetailPage').then(m => ({ default: m.default })),
+    ContactPage: () => import('./components/ContactPage').then(m => ({ default: m.default })),
+    CartDrawer: () => import('./components/CartDrawer').then(m => ({ default: m.default })),
   },
 };
 

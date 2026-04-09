@@ -5,9 +5,9 @@
       "id": "hero_1",
       "type": "hero",
       "settings": {
-        "headline": "الإمبراطورية الجديدة",
-        "subtitle": "بلوفر كلاسيك جديد",
-        "cta_text": "اكتشف الكوليكشن",
+        "headline": "The New Empire",
+        "subtitle": "New Classic Pullover",
+        "cta_text": "Discover the Collection",
         "cta_link": "/products"
       }
     },
@@ -15,9 +15,9 @@
       "id": "story_1",
       "type": "image-with-text",
       "settings": {
-        "headline": "بلوفر كلاسيك جديد",
-        "text": "مصنوع من أجود أنواع الكشمير المُعاد تدويره، قطعة فنية بتعبر عن التطور والأصالة. لمسة دهبي بتختم توقيع الخياط.",
-        "cta_text": "التفاصيل",
+        "headline": "New Classic Pullover",
+        "text": "Crafted from the finest reclaimed cashmere — a wearable artifact that speaks to refinement and authenticity. A gold-threaded hem marks the signature of the artisan.",
+        "cta_text": "View Details",
         "cta_link": "/products",
         "layout": "image_left"
       }
@@ -26,7 +26,7 @@
       "id": "categories_1",
       "type": "categories",
       "settings": {
-        "title": "تشكيلة حصرية",
+        "title": "Exclusive Collection",
         "columns_desktop": 4,
         "columns_mobile": 2
       }
@@ -35,8 +35,8 @@
       "id": "featured_1",
       "type": "featured-collection",
       "settings": {
-        "title": "أحدث القطع",
-        "subtitle": "قطع مختارة بعناية لكل مناسبة",
+        "title": "Latest Pieces",
+        "subtitle": "Hand-picked editions for every occasion",
         "collection_tag": "new",
         "view_all_link": "/products"
       }

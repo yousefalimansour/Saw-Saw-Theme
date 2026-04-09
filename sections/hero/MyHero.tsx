@@ -57,7 +57,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
           <h1
             className="font-extrabold text-7xl md:text-9xl uppercase mb-6"
             style={{
-              fontFamily: '"Montserrat", "Cairo", sans-serif',
+              fontFamily: '"Montserrat", sans-serif',
               color: '#b1a670',
               letterSpacing: '-0.02em',
               textShadow: '0 8px 30px rgba(0,0,0,0.4)',
@@ -70,7 +70,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
             style={{
               color: 'hsl(var(--background))',
               letterSpacing: '0.5em',
-              fontFamily: '"Manrope", "Cairo", sans-serif',
+              fontFamily: '"Manrope", sans-serif',
             }}
           >
             {subtitle}
@@ -83,7 +83,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
                 backgroundColor: 'hsl(var(--primary))',
                 color: '#ffffff',
                 letterSpacing: '0.15em',
-                fontFamily: '"Manrope", "Cairo", sans-serif',
+                fontFamily: '"Manrope", sans-serif',
               }}
             >
               {ctaText}
@@ -112,7 +112,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
               <span
                 className="text-sm uppercase font-bold"
                 style={{
-                  fontFamily: '"Montserrat", "Cairo", sans-serif',
+                  fontFamily: '"Montserrat", sans-serif',
                   letterSpacing: '0.2em',
                   color: 'hsl(var(--primary))',
                 }}
@@ -122,7 +122,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
               <h2
                 className="saw-text-fill-reveal text-5xl md:text-7xl font-bold leading-tight cursor-default"
                 style={{
-                  fontFamily: '"Montserrat", "Cairo", sans-serif',
+                  fontFamily: '"Montserrat", sans-serif',
                 }}
               >
                 New Classic Pullover
@@ -131,7 +131,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
                 className="text-lg leading-relaxed max-w-md"
                 style={{
                   color: 'hsl(var(--muted-foreground))',
-                  fontFamily: '"Manrope", "Cairo", sans-serif',
+                  fontFamily: '"Manrope", sans-serif',
                 }}
               >
                 Crafted from the finest reclaimed cashmere, the New Classic Pullover represents the bridge between heritage silhouettes and future aesthetics. A gold-threaded hem marks the signature of the Saw Saw artisan.
@@ -161,7 +161,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
             <h3
               className="text-4xl italic mb-4"
               style={{
-                fontFamily: '"Noto Serif", "Cairo", serif',
+                fontFamily: '"Noto Serif", serif',
                 color: 'hsl(var(--foreground))',
               }}
             >
@@ -203,7 +203,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
                   <span
                     className="font-bold text-2xl uppercase"
                     style={{
-                      fontFamily: '"Montserrat", "Cairo", sans-serif',
+                      fontFamily: '"Montserrat", sans-serif',
                       color: '#ffffff',
                       letterSpacing: '0.15em',
                     }}
@@ -227,7 +227,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
             <h4
               className="font-bold text-sm uppercase mb-2"
               style={{
-                fontFamily: '"Montserrat", "Cairo", sans-serif',
+                fontFamily: '"Montserrat", sans-serif',
                 letterSpacing: '0.4em',
                 color: 'hsl(var(--primary))',
               }}
@@ -237,7 +237,7 @@ const MyHero = ({ section }: SectionComponentProps) => {
             <p
               className="text-3xl italic"
               style={{
-                fontFamily: '"Noto Serif", "Cairo", serif',
+                fontFamily: '"Noto Serif", serif',
                 color: 'hsl(var(--foreground))',
               }}
             >
